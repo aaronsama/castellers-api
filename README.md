@@ -65,6 +65,8 @@ wp plugin install ./castellers-api-<version>.zip --activate
 
 Install the new zip over the old one (WordPress offers to replace the current version) or overwrite the folder. Your settings are kept.
 
+**Upgrading from 1.x to 2.0.0 (breaking change):** all public CSS classes were renamed from `cb-*` to `cccc-*` (for example `.cb-agenda` becomes `.cccc-agenda`). If you added custom CSS for the plugin, update those selectors. The `cb_year` query parameter of the year picker keeps its name.
+
 ### Uninstalling
 
 Deactivating keeps your settings. **Deleting** the plugin from the Plugins screen removes its settings and cached data (single-site installs).
@@ -129,6 +131,7 @@ Events are sorted by date, soonest first.
 | `date_format` | automatic | A PHP date format |
 | `picker` | `no` | `yes` shows a year dropdown (see below) |
 | `first_year` | `1997` | Oldest year offered by the dropdown |
+| `short_names` | empty (uses the setting) | Override the [short castell names](#short-castell-names) setting for this shortcode: `yes` or `no` |
 
 With no `year`, `date_start` or `date_end`, the shortcode shows from 1 January of the current year up to today. An invalid date is ignored and the default for that end is used.
 
@@ -137,6 +140,7 @@ With no `year`, `date_start` or `date_end`, the shortcode shows from 1 January o
 [castellers_results year="2025"]
 [castellers_results year="2026" order="asc" limit="10"]
 [castellers_results date_start="2025-09-01" date_end="2026-06-30"]
+[castellers_results year="2026" short_names="yes"]
 ```
 
 Within each event, castells are listed by round. Placeholder details such as `-` or `--` sent by the API are not shown.
@@ -153,11 +157,16 @@ The dropdown lists every year from the current year down to `first_year`, newest
 - The current year is shown first, or the `year` attribute if you set one.
 - `date_start` and `date_end` are ignored when `picker="yes"`.
 - A missing or invalid `cb_year` falls back to the default year; other query parameters of the page are preserved.
-- The dropdown submits automatically (a small inline `onchange`); without JavaScript a **Show** button appears.
+- The dropdown submits automatically through a small script file (`public/js/year-picker.js`) loaded only when the picker is shown; without JavaScript a **Show** button appears. It works under a strict Content-Security-Policy because there is no inline JavaScript.
 
 ### Short castell names
 
-Enable it under **Settings → Castellers API → Short castell names** (or `CCCC_API_SHORT_NAMES`). It only affects the results.
+Enable it under **Settings → Castellers API → Short castell names** (or `CCCC_API_SHORT_NAMES`). It only affects the results. You can override it for one shortcode with `short_names="yes"` or `short_names="no"`:
+
+```
+[castellers_results year="2026" short_names="yes"]
+[castellers_results year="2026" short_names="no"]
+```
 
 | Rule | Example |
 |---|---|
@@ -172,18 +181,20 @@ On a site whose locale is Catalan (`ca`), dates read like "8 de novembre de 2026
 
 ## HTML output and styling
 
-The plugin outputs no CSS. Add your own under **Appearance → Customize → Additional CSS**, in the Site Editor's *Additional CSS*, or in a child theme.
+The plugin outputs no CSS. Add your own under **Appearance → Customize → Additional CSS**, in the Site Editor's *Additional CSS*, or in a child theme. It enqueues a small script only when the year picker is shown.
+
+In version 2.0.0 all CSS classes were renamed from `cb-*` to `cccc-*`; see [Updating](#updating).
 
 ### Agenda
 
 ```html
-<div class="cb-agenda">
-  <article class="cb-diada">
-    <h3 class="cb-diada-title">Diada dels Castellers de Caldes de Montbui</h3>
-    <p class="cb-diada-when"><time datetime="2026-11-08">8 de novembre de 2026</time> · 11:30 h</p>
-    <p class="cb-diada-where">Plaça de l'Església, Caldes de Montbui</p>
-    <p class="cb-diada-note">…</p>                       <!-- only if the API has a comment -->
-    <p class="cb-diada-colles">With: <a href="…">…</a></p> <!-- only if there are other colles -->
+<div class="cccc-agenda">
+  <article class="cccc-diada">
+    <h3 class="cccc-diada-title">Diada dels Castellers de Caldes de Montbui</h3>
+    <p class="cccc-diada-when"><time datetime="2026-11-08">8 de novembre de 2026</time> · 11:30 h</p>
+    <p class="cccc-diada-where">Plaça de l'Església, Caldes de Montbui</p>
+    <p class="cccc-diada-note">…</p>                       <!-- only if the API has a comment -->
+    <p class="cccc-diada-colles">With: <a href="…">…</a></p> <!-- only if there are other colles -->
   </article>
 </div>
 ```
@@ -191,42 +202,44 @@ The plugin outputs no CSS. Add your own under **Appearance → Customize → Add
 ### Results
 
 ```html
-<form class="cb-year-picker" method="get" action="">…</form>   <!-- only with picker="yes" -->
-<div class="cb-results">
-  <article class="cb-diada">
-    <h3 class="cb-diada-title">Concurs de Castells de Torredembarra</h3>
-    <p class="cb-diada-when"><time datetime="2026-09-27">27 de setembre de 2026</time></p>
-    <p class="cb-diada-where">Plaça del Castell, Torredembarra</p>
-    <p class="cb-diada-note">…</p>                          <!-- hidden when the API sends "-" or "--" -->
-    <ol class="cb-actuacions">
-      <li class="cb-actuacio cb-result-descarregat">
-        <span class="cb-castell">Cinc de set</span> <span class="cb-resultat">Descarregat</span>
+<form class="cccc-year-picker" method="get" action="">…</form>   <!-- only with picker="yes" -->
+<div class="cccc-results">
+  <article class="cccc-diada">
+    <h3 class="cccc-diada-title">Concurs de Castells de Torredembarra</h3>
+    <p class="cccc-diada-when"><time datetime="2026-09-27">27 de setembre de 2026</time></p>
+    <p class="cccc-diada-where">Plaça del Castell, Torredembarra</p>
+    <p class="cccc-diada-note">…</p>                          <!-- hidden when the API sends "-" or "--" -->
+    <ol class="cccc-actuacions">
+      <li class="cccc-actuacio cccc-result-descarregat">
+        <span class="cccc-castell">Cinc de set</span> <span class="cccc-resultat">Descarregat</span>
       </li>
     </ol>
   </article>
 </div>
 ```
 
-Other classes: `cb-agenda-empty`, `cb-results-empty` (empty lists) and `cb-api-error` (API unavailable). The `cb-result-…` class on each castell is built from the result text sent by the API (for example `cb-result-descarregat` or `cb-result-intent-desmuntat`); check your page source to see which ones your data produces.
+Other classes: `cccc-agenda-empty`, `cccc-results-empty` (empty lists) and `cccc-api-error` (API unavailable). The `cccc-result-…` class on each castell is built from the result text sent by the API (for example `cccc-result-descarregat` or `cccc-result-intent-desmuntat`); check your page source to see which ones your data produces.
 
 ### Example CSS
 
 ```css
-.cb-agenda, .cb-results { display: grid; gap: 1rem; }
-.cb-diada { padding: 1rem 1.25rem; border: 1px solid #ddd; border-radius: 8px; }
-.cb-diada-title { margin: 0 0 .25rem; font-size: 1.1rem; }
-.cb-diada-when { font-weight: 600; margin: 0; }
-.cb-diada-where, .cb-diada-colles { margin: .25rem 0 0; color: #555; }
-.cb-actuacions { margin: .75rem 0 0; padding-left: 1.25rem; }
-.cb-castell { font-weight: 600; }
-.cb-result-descarregat .cb-resultat { color: #1a7f37; }
-.cb-result-intent-desmuntat .cb-resultat { color: #b42318; }
+.cccc-agenda, .cccc-results { display: grid; gap: 1rem; }
+.cccc-diada { padding: 1rem 1.25rem; border: 1px solid #ddd; border-radius: 8px; }
+.cccc-diada-title { margin: 0 0 .25rem; font-size: 1.1rem; }
+.cccc-diada-when { font-weight: 600; margin: 0; }
+.cccc-diada-where, .cccc-diada-colles { margin: .25rem 0 0; color: #555; }
+.cccc-actuacions { margin: .75rem 0 0; padding-left: 1.25rem; }
+.cccc-castell { font-weight: 600; }
+.cccc-result-descarregat .cccc-resultat { color: #1a7f37; }
+.cccc-result-intent-desmuntat .cccc-resultat { color: #b42318; }
 ```
 
 ## Caching
 
 - Each distinct request (endpoint, colla and parameters) is cached as a WordPress transient for **15 minutes**.
-- The last good response is also kept for **7 days**. If the API is unreachable or returns invalid XML, this stale copy is shown instead of an error.
+- Results whose date range ended **more than one year ago** are treated as closed history and cached for **30 days** instead. The current year, the previous year (which may still be corrected) and the agenda keep the 15-minute cache.
+- The last good response is also kept for **7 days** (30 days for closed history). If the API is unreachable or returns invalid XML, this stale copy is shown instead of an error.
+- Cache keys do not change for closed years; the TTL is chosen per request.
 - **Save settings** and **Clear cache** invalidate everything at once by changing a cache version number that is part of every cache key.
 - The API token is never part of a cache key.
 - Only the API's XML is cached, not the HTML. If you also use a page-caching plugin or CDN, purge that cache after changing settings, and make sure URLs with `?cb_year=…` are cached as separate pages (most plugins do this by default).
@@ -270,7 +283,7 @@ Commit both the `.po` and the compiled `.mo`. The Catalan translation was prepar
 | "Data is not available right now." | Wrong credentials or colla ID, API unreachable, or outbound HTTPS blocked. Use **Test connection**; check the host's firewall. |
 | "configure the API credentials" (administrators only) | Token ID or key is empty. Fill both fields or define the constants. |
 | Dates appear in English | The site language is not Catalan. Change it under Settings → General, or use `date_format`. |
-| The year dropdown does nothing | A Content-Security-Policy may block the inline `onchange`. Allow inline handlers or ask for an enqueued script. |
+| The year dropdown does not reload the page | JavaScript is disabled: use the **Show** button. If a strict Content-Security-Policy is active, allow the plugin's script (`public/js/year-picker.js`). |
 | Everyone sees the same year | A page cache ignores the query string. Configure it to vary on `cb_year`. |
 | New settings or short names don't show | A page cache or CDN is serving old HTML. Purge it. |
 | A year shows "No results for this period." | The API has no results for that year, or the colla ID is wrong. |
@@ -295,17 +308,21 @@ castellers-api/
 │   ├── class-cccc-client.php     HTTP request, caching and XML parsing
 │   └── class-cccc-format.php     text, date and castell-name helpers
 ├── public/
-│   └── class-cccc-shortcodes.php the two shortcodes (front-end output)
+│   ├── class-cccc-shortcodes.php the two shortcodes (front-end output)
+│   └── js/year-picker.js       auto-submit for the year picker (enqueued on demand)
 ├── admin/                      loaded only in the dashboard
 │   ├── class-cccc-admin.php      settings page logic and form handlers
 │   └── views/settings-page.php   settings page template
 ├── languages/                  .pot template and the Catalan .po/.mo
 ├── docs/samples/               trimmed example API responses
-├── tests/test-format.php       checks for the pure helpers
+├── tests/
+│   ├── test-format.php         checks for the pure helpers
+│   ├── smoke-test.php          whole plugin on WordPress stubs, English and Catalan
+│   └── stubs.php               minimal WordPress stand-ins for the smoke test
 └── bin/build-zip.sh            builds the installable zip
 ```
 
-Conventions: classes are prefixed `CCCC_` and live in `class-*.php` files; global functions and options use the `cccc_api_` prefix; every user-visible string uses the `castellers-api` text domain with English source text.
+Conventions: classes are prefixed `CCCC_` and live in `class-*.php` files; global functions and options use the `cccc_api_` prefix; CSS classes use the `cccc-` prefix; every user-visible string uses the `castellers-api` text domain with English source text.
 
 ### Checks
 
@@ -316,9 +333,6 @@ for f in $(find . -name '*.php'); do php -l "$f" | grep -v '^No syntax'; done   
 php tests/test-format.php                                                      # helper checks: castell names, entities, dates (no WordPress needed)
 php tests/smoke-test.php                                                       # whole plugin on WordPress stubs + docs/samples XML, English and Catalan
 msgfmt --check --check-format --statistics -o /dev/null languages/castellers-api-ca.po   # translation sanity
-```
-
-There is no automated test suite for the WordPress integration. Before a release, test manually on a staging site: save the settings, press **Test connection**, render both shortcodes (with `picker="yes"` and with short names on and off), and switch the site and user languages between English and Catalan.
 ```
 
 There is no automated test suite for the WordPress integration yet. Before a release, test manually on a staging site: save the settings, press **Test connection**, render both shortcodes (with `picker="yes"` and with short names on and off), and switch the site and user languages between English and Catalan.

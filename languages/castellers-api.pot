@@ -6,8 +6,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Castellers API 1.5.0\n"
-"POT-Creation-Date: 2026-12-30 14:23+0000\n"
+"Project-Id-Version: Castellers API 2.0.0\n"
+"POT-Creation-Date: 2026-12-31 15:39+0100\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -76,8 +76,8 @@ msgstr ""
 
 #: admin/views/settings-page.php:20
 msgid ""
-"The api_token_key value. It is stored in the database; to keep it out of the"
-" database, define CCCC_API_TOKEN_KEY in wp-config.php instead."
+"The api_token_key value. It is stored in the database; to keep it out of the "
+"database, define CCCC_API_TOKEN_KEY in wp-config.php instead."
 msgstr ""
 
 #: admin/views/settings-page.php:21
@@ -124,8 +124,9 @@ msgstr ""
 
 #: admin/views/settings-page.php:41
 msgid ""
-"Responses are cached for 15 minutes; the last good copy is kept for 7 days "
-"as a fallback if the API is unreachable."
+"Responses are cached for 15 minutes; results ending more than one year ago "
+"are cached for 30 days. The last good copy is kept for 7 days (30 days for "
+"those older results) as a fallback if the API is unreachable."
 msgstr ""
 
 #: admin/views/settings-page.php:44
@@ -158,8 +159,8 @@ msgstr ""
 
 #: admin/views/settings-page.php:54
 msgid ""
-"All attributes, the HTML structure and the CSS classes are documented in the"
-" README file of the plugin."
+"All attributes, the HTML structure and the CSS classes are documented in the "
+"README file of the plugin."
 msgstr ""
 
 #: admin/views/settings-page.php:57
@@ -192,28 +193,28 @@ msgstr ""
 msgid "Data is not available right now."
 msgstr ""
 
-#: public/class-cccc-shortcodes.php:32
+#: public/class-cccc-shortcodes.php:33
 msgid "Year"
 msgstr ""
 
-#: public/class-cccc-shortcodes.php:37
+#: public/class-cccc-shortcodes.php:38
 msgid "Show"
 msgstr ""
 
-#: public/class-cccc-shortcodes.php:61
+#: public/class-cccc-shortcodes.php:62
 msgid "No upcoming events."
 msgstr ""
 
-#: public/class-cccc-shortcodes.php:90
+#: public/class-cccc-shortcodes.php:91
 msgid "With:"
 msgstr ""
 
-#: public/class-cccc-shortcodes.php:144
+#: public/class-cccc-shortcodes.php:145
 msgid "No results for this period."
 msgstr ""
 
 #. translators: %d: attempt number
-#: public/class-cccc-shortcodes.php:177
+#: public/class-cccc-shortcodes.php:179
 #, php-format
 msgid "attempt %d"
 msgstr ""

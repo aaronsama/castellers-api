@@ -66,6 +66,8 @@ wp plugin install ./castellers-api-<versió>.zip --activate
 
 Instal·leu el zip nou damunt de l'anterior (WordPress us proposarà substituir la versió actual) o sobreescriviu la carpeta. Els paràmetres es conserven.
 
+**Actualització de l'1.x a la 2.0.0 (canvi incompatible):** totes les classes CSS públiques s'han reanomenat de `cb-*` a `cccc-*` (per exemple, `.cb-agenda` passa a ser `.cccc-agenda`). Si heu afegit CSS personalitzat per al connector, actualitzeu aquests selectors. El paràmetre d'URL `cb_year` del selector d'any conserva el nom.
+
 ### Desinstal·lació
 
 Desactivar el connector en conserva els paràmetres. **Eliminar-lo** des de la pantalla de Connectors n'esborra els paràmetres i les dades de la memòria cau (instal·lacions d'un sol lloc).
@@ -130,6 +132,7 @@ Les diades s'ordenen per data, de més propera a més llunyana.
 | `date_format` | automàtic | Un format de data de PHP |
 | `picker` | `no` | `yes` mostra un desplegable d'anys (vegeu més avall) |
 | `first_year` | `1997` | Any més antic que ofereix el desplegable |
+| `short_names` | buit (usa el paràmetre global) | Substitueix el paràmetre [Noms curts dels castells](#noms-curts-dels-castells) per a aquest codi curt: `yes` o `no` |
 
 Sense `year`, `date_start` ni `date_end`, es mostra des de l'1 de gener de l'any actual fins avui. Una data no vàlida s'ignora i s'utilitza el valor per defecte d'aquell extrem.
 
@@ -138,6 +141,7 @@ Sense `year`, `date_start` ni `date_end`, es mostra des de l'1 de gener de l'any
 [castellers_results year="2025"]
 [castellers_results year="2026" order="asc" limit="10"]
 [castellers_results date_start="2025-09-01" date_end="2026-06-30"]
+[castellers_results year="2026" short_names="yes"]
 ```
 
 Dins de cada diada, els castells es llisten per ronda. Els detalls de farciment com `-` o `--` que envia l'API no es mostren.
@@ -154,11 +158,16 @@ El desplegable llista tots els anys des de l'actual fins a `first_year`, de més
 - Es mostra primer l'any actual, o l'atribut `year` si l'heu definit.
 - `date_start` i `date_end` s'ignoren quan `picker="yes"`.
 - Un `cb_year` absent o no vàlid torna a l'any per defecte; la resta de paràmetres de l'URL de la pàgina es conserven.
-- El desplegable s'envia automàticament (amb un petit `onchange` en línia); sense JavaScript apareix un botó **Mostra**.
+- El desplegable s'envia automàticament mitjançant un petit fitxer de script (`public/js/year-picker.js`) que es carrega només quan es mostra el selector; sense JavaScript apareix un botó **Mostra**. Funciona amb una Content-Security-Policy estricta perquè no hi ha JavaScript en línia.
 
 ### Noms curts dels castells
 
-Activeu-ho a **Paràmetres → Castellers API → Noms curts dels castells** (o amb `CCCC_API_SHORT_NAMES`). Només afecta els resultats.
+Activeu-ho a **Paràmetres → Castellers API → Noms curts dels castells** (o amb `CCCC_API_SHORT_NAMES`). Només afecta els resultats. Podeu substituir-ho per a un codi curt amb `short_names="yes"` o `short_names="no"`:
+
+```
+[castellers_results year="2026" short_names="yes"]
+[castellers_results year="2026" short_names="no"]
+```
 
 | Regla | Exemple |
 |---|---|
@@ -173,18 +182,20 @@ En un web amb l'idioma en català (`ca`), les dates es mostren com «8 de novemb
 
 ## HTML generat i estils
 
-El connector no genera cap CSS. Afegiu el vostre a **Aparença → Personalitza → CSS addicional**, a *CSS addicional* de l'editor del lloc, o en un tema fill.
+El connector no genera cap CSS. Afegiu el vostre a **Aparença → Personalitza → CSS addicional**, a *CSS addicional* de l'editor del lloc, o en un tema fill. Carrega un petit script només quan es mostra el selector d'any.
+
+A la versió 2.0.0 totes les classes CSS s'han reanomenat de `cb-*` a `cccc-*`; vegeu [Actualització](#actualització).
 
 ### Agenda
 
 ```html
-<div class="cb-agenda">
-  <article class="cb-diada">
-    <h3 class="cb-diada-title">Diada dels Castellers de Caldes de Montbui</h3>
-    <p class="cb-diada-when"><time datetime="2026-11-08">8 de novembre de 2026</time> · 11:30 h</p>
-    <p class="cb-diada-where">Plaça de l'Església, Caldes de Montbui</p>
-    <p class="cb-diada-note">…</p>                       <!-- només si l'API té comentari -->
-    <p class="cb-diada-colles">Amb: <a href="…">…</a></p> <!-- només si hi ha altres colles -->
+<div class="cccc-agenda">
+  <article class="cccc-diada">
+    <h3 class="cccc-diada-title">Diada dels Castellers de Caldes de Montbui</h3>
+    <p class="cccc-diada-when"><time datetime="2026-11-08">8 de novembre de 2026</time> · 11:30 h</p>
+    <p class="cccc-diada-where">Plaça de l'Església, Caldes de Montbui</p>
+    <p class="cccc-diada-note">…</p>                       <!-- només si l'API té comentari -->
+    <p class="cccc-diada-colles">Amb: <a href="…">…</a></p> <!-- només si hi ha altres colles -->
   </article>
 </div>
 ```
@@ -192,42 +203,44 @@ El connector no genera cap CSS. Afegiu el vostre a **Aparença → Personalitza 
 ### Resultats
 
 ```html
-<form class="cb-year-picker" method="get" action="">…</form>   <!-- només amb picker="yes" -->
-<div class="cb-results">
-  <article class="cb-diada">
-    <h3 class="cb-diada-title">Concurs de Castells de Torredembarra</h3>
-    <p class="cb-diada-when"><time datetime="2026-09-27">27 de setembre de 2026</time></p>
-    <p class="cb-diada-where">Plaça del Castell, Torredembarra</p>
-    <p class="cb-diada-note">…</p>                          <!-- amagat quan l'API envia «-» o «--» -->
-    <ol class="cb-actuacions">
-      <li class="cb-actuacio cb-result-descarregat">
-        <span class="cb-castell">Cinc de set</span> <span class="cb-resultat">Descarregat</span>
+<form class="cccc-year-picker" method="get" action="">…</form>   <!-- només amb picker="yes" -->
+<div class="cccc-results">
+  <article class="cccc-diada">
+    <h3 class="cccc-diada-title">Concurs de Castells de Torredembarra</h3>
+    <p class="cccc-diada-when"><time datetime="2026-09-27">27 de setembre de 2026</time></p>
+    <p class="cccc-diada-where">Plaça del Castell, Torredembarra</p>
+    <p class="cccc-diada-note">…</p>                          <!-- amagat quan l'API envia «-» o «--» -->
+    <ol class="cccc-actuacions">
+      <li class="cccc-actuacio cccc-result-descarregat">
+        <span class="cccc-castell">Cinc de set</span> <span class="cccc-resultat">Descarregat</span>
       </li>
     </ol>
   </article>
 </div>
 ```
 
-Altres classes: `cb-agenda-empty`, `cb-results-empty` (llistes buides) i `cb-api-error` (API no disponible). La classe `cb-result-…` de cada castell es construeix a partir del text del resultat que envia l'API (per exemple, `cb-result-descarregat` o `cb-result-intent-desmuntat`); mireu el codi font de la pàgina per veure quines genera la vostra informació.
+Altres classes: `cccc-agenda-empty`, `cccc-results-empty` (llistes buides) i `cccc-api-error` (API no disponible). La classe `cccc-result-…` de cada castell es construeix a partir del text del resultat que envia l'API (per exemple, `cccc-result-descarregat` o `cccc-result-intent-desmuntat`); mireu el codi font de la pàgina per veure quines genera la vostra informació.
 
 ### Exemple de CSS
 
 ```css
-.cb-agenda, .cb-results { display: grid; gap: 1rem; }
-.cb-diada { padding: 1rem 1.25rem; border: 1px solid #ddd; border-radius: 8px; }
-.cb-diada-title { margin: 0 0 .25rem; font-size: 1.1rem; }
-.cb-diada-when { font-weight: 600; margin: 0; }
-.cb-diada-where, .cb-diada-colles { margin: .25rem 0 0; color: #555; }
-.cb-actuacions { margin: .75rem 0 0; padding-left: 1.25rem; }
-.cb-castell { font-weight: 600; }
-.cb-result-descarregat .cb-resultat { color: #1a7f37; }
-.cb-result-intent-desmuntat .cb-resultat { color: #b42318; }
+.cccc-agenda, .cccc-results { display: grid; gap: 1rem; }
+.cccc-diada { padding: 1rem 1.25rem; border: 1px solid #ddd; border-radius: 8px; }
+.cccc-diada-title { margin: 0 0 .25rem; font-size: 1.1rem; }
+.cccc-diada-when { font-weight: 600; margin: 0; }
+.cccc-diada-where, .cccc-diada-colles { margin: .25rem 0 0; color: #555; }
+.cccc-actuacions { margin: .75rem 0 0; padding-left: 1.25rem; }
+.cccc-castell { font-weight: 600; }
+.cccc-result-descarregat .cccc-resultat { color: #1a7f37; }
+.cccc-result-intent-desmuntat .cccc-resultat { color: #b42318; }
 ```
 
 ## Memòria cau
 
 - Cada petició diferent (punt d'accés, colla i paràmetres) es desa com a *transient* de WordPress durant **15 minuts**.
-- L'última resposta correcta es conserva també durant **7 dies**. Si l'API no és accessible o retorna un XML no vàlid, es mostra aquesta còpia antiga en lloc d'un error.
+- Els resultats l'interval dels quals va acabar **fa més d'un any** es tracten com a història tancada i es desen durant **30 dies**. L'any actual, l'any anterior (que encara es pot corregir) i l'agenda mantenen la memòria cau de 15 minuts.
+- L'última resposta correcta es conserva també durant **7 dies** (30 dies per a la història tancada). Si l'API no és accessible o retorna un XML no vàlid, es mostra aquesta còpia antiga en lloc d'un error.
+- Les claus de la memòria cau no canvien per als anys tancats; la durada es tria per a cada petició.
 - **Desa els paràmetres** i **Buida la memòria cau** invaliden tot alhora canviant un número de versió que forma part de totes les claus de la memòria cau.
 - El token de l'API no forma mai part d'una clau de la memòria cau.
 - Només es desa l'XML de l'API, no l'HTML. Si també feu servir un connector de memòria cau de pàgines o un CDN, buideu-lo després de canviar els paràmetres, i assegureu-vos que les URL amb `?cb_year=…` es desen com a pàgines separades (la majoria de connectors ho fan per defecte).
@@ -271,7 +284,7 @@ Pugeu tant el `.po` com el `.mo` compilat. La traducció al català s'ha prepara
 | «Dades no disponibles en aquest moment.» | Credencials o ID de colla incorrectes, API no accessible o HTTPS sortint bloquejat. Feu servir **Prova la connexió**; reviseu el tallafoc de l'allotjament. |
 | «configureu les credencials de l'API» (només administradors) | L'ID o la clau del token són buits. Ompliu els dos camps o definiu les constants. |
 | Les dates surten en anglès | L'idioma del lloc no és el català. Canvieu-lo a Paràmetres → Generals, o feu servir `date_format`. |
-| El desplegable d'anys no fa res | Una Content-Security-Policy pot bloquejar l'`onchange` en línia. Permeteu els gestors en línia o demaneu un script encuat. |
+| El desplegable d'anys no recarrega la pàgina | JavaScript està desactivat: feu servir el botó **Mostra**. Si hi ha una Content-Security-Policy estricta, permeteu el script del connector (`public/js/year-picker.js`). |
 | Tothom veu el mateix any | Una memòria cau de pàgines ignora els paràmetres de l'URL. Configureu-la perquè variï segons `cb_year`. |
 | Els paràmetres nous o els noms curts no es veuen | Una memòria cau de pàgines o un CDN serveix HTML antic. Buideu-la. |
 | Un any mostra «Cap resultat en aquest període.» | L'API no té resultats d'aquell any, o l'ID de colla és incorrecte. |
@@ -294,23 +307,30 @@ castellers-api/
 │   ├── class-cccc-client.php     petició HTTP, memòria cau i anàlisi de l'XML
 │   └── class-cccc-format.php     ajudes de text, dates i noms de castells
 ├── public/
-│   └── class-cccc-shortcodes.php els dos codis curts (sortida a la web pública)
+│   ├── class-cccc-shortcodes.php els dos codis curts (sortida a la web pública)
+│   └── js/year-picker.js       enviament automàtic del selector d'any (carregat quan cal)
 ├── admin/                      només es carrega al tauler
 │   ├── class-cccc-admin.php      lògica de la pàgina de paràmetres i dels formularis
 │   └── views/settings-page.php   plantilla de la pàgina de paràmetres
 ├── languages/                  plantilla .pot i el .po/.mo en català
 ├── docs/samples/               exemples reduïts de respostes de l'API
-├── tests/test-format.php       comprovacions de les funcions pures
+├── tests/
+│   ├── test-format.php         comprovacions de les funcions pures
+│   ├── smoke-test.php          tot el connector amb funcions simulades, en anglès i català
+│   └── stubs.php               funcions mínimes de WordPress per a la prova de fum
 └── bin/build-zip.sh            genera el zip instal·lable
 ```
 
-Convencions: les classes tenen el prefix `CCCC_` i són a fitxers `class-*.php`; les funcions globals i les opcions fan servir el prefix `cccc_api_`; totes les cadenes visibles per a l'usuari fan servir el domini de text `castellers-api` amb text d'origen en anglès.
+Convencions: les classes tenen el prefix `CCCC_` i són a fitxers `class-*.php`; les funcions globals i les opcions fan servir el prefix `cccc_api_`; les classes CSS fan servir el prefix `cccc-`; totes les cadenes visibles per a l'usuari fan servir el domini de text `castellers-api` amb text d'origen en anglès.
 
 ### Comprovacions
+
+Executeu les ordres des de l'arrel del repositori. Cal PHP 7.4+ (8.x també funciona); `gettext` (`msgfmt`) i `zip` per a les dues últimes.
 
 ```bash
 for f in $(find . -name '*.php'); do php -l "$f"; done   # comprovació de sintaxi
 php tests/test-format.php                                # comprovacions de les funcions (no cal WordPress)
+php tests/smoke-test.php                                 # tot el connector amb funcions simulades i XML d'exemple, en anglès i català
 msgfmt --check --check-format --statistics -o /dev/null languages/castellers-api-ca.po
 ```
 

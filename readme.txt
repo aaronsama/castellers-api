@@ -2,7 +2,7 @@
 Tags: castellers, events, results, api, shortcode, catalan
 Requires at least: 5.3
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 2.0.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -23,6 +23,12 @@ This plugin was developed with the assistance of Claude, an AI assistant made by
 3. Press "Test connection", then add [castellers_agenda] or [castellers_results] to a page. / Premeu «Prova la connexió» i afegiu [castellers_agenda] o [castellers_results] a una pàgina.
 
 Full documentation / Documentació completa: README.md (English), README.ca.md (Català).
+
+== Upgrade Notice ==
+
+= 2.0.0 =
+Breaking change: all public CSS classes were renamed from cb-* to cccc-* (for example .cb-agenda becomes .cccc-agenda). If you have custom CSS for the plugin, update your selectors. The cb_year query parameter keeps its name.
+Canvi incompatible: totes les classes CSS públiques s'han reanomenat de cb-* a cccc-* (per exemple, .cb-agenda passa a ser .cccc-agenda). Si teniu CSS personalitzat per al connector, actualitzeu els selectors. El paràmetre d'URL cb_year conserva el nom.
 
 == Changelog ==
 

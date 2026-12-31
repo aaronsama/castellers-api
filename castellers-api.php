@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castellers API
  * Description: Shows the upcoming events and the past results of a colla castellera from the castellscat.cat API, using shortcodes. Configure it under Settings → Castellers API.
- * Version: 1.5.0
+ * Version: 2.0.0
  * Requires at least: 5.3
  * Requires PHP: 7.4
  * Text Domain: castellers-api
@@ -27,7 +27,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CCCC_API_VERSION', '1.5.0' );
+define( 'CCCC_API_VERSION', '2.0.0' );
 define( 'CCCC_API_FILE', __FILE__ );
 define( 'CCCC_API_DIR', plugin_dir_path( __FILE__ ) );
 

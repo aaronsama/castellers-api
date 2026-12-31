@@ -3,6 +3,11 @@
 All notable changes to this project are documented here, in English and Catalan.
 Aquí es documenten tots els canvis rellevants del projecte, en anglès i en català.
 
+## 2.0.0
+
+- **EN:** **Breaking change:** renamed all public CSS classes from `cb-*` to `cccc-*` (for example `.cb-agenda` becomes `.cccc-agenda`); sites with custom CSS must update their selectors. The `cb_year` query parameter keeps its name. The year picker no longer uses an inline `onchange`; it enqueues `public/js/year-picker.js` only when the picker is shown, so it works under a strict Content-Security-Policy. Added a `short_names` attribute to `[castellers_results]` to override the global short-names setting per shortcode. Closed results whose date range ended more than one year ago are now cached for 30 days (fresh and stale); the agenda, current year and previous year keep 15 minutes / 7 days.
+- **CA:** **Canvi incompatible:** s'han reanomenat totes les classes CSS públiques de `cb-*` a `cccc-*` (per exemple, `.cb-agenda` passa a ser `.cccc-agenda`); els webs amb CSS personalitzat han d'actualitzar els selectors. El paràmetre d'URL `cb_year` conserva el nom. El selector d'any ja no fa servir `onchange` en línia; carrega `public/js/year-picker.js` només quan es mostra el selector, de manera que funciona amb una Content-Security-Policy estricta. S'ha afegit un atribut `short_names` a `[castellers_results]` per substituir el paràmetre global de noms curts per cada codi curt. Els resultats tancats l'interval dels quals va acabar fa més d'un any ara es desen 30 dies (còpia nova i de reserva); l'agenda, l'any actual i l'any anterior mantenen 15 minuts / 7 dies.
+
 ## 1.5.0
 
 - **EN:** Admin and front-end are now fully translatable, with English as the source language and a bundled Catalan translation (`languages/`). Added an "About" section to the settings page, bilingual documentation (`README.md`, `README.ca.md`), the MIT license and an explicit AI-assistance notice. Added `tests/`, `docs/samples/` and `bin/build-zip.sh`.

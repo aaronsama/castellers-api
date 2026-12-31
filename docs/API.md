@@ -57,7 +57,7 @@ ranking
 | `intento` greater than 1 | Appended as "(attempt N)" |
 | Castell names are UPPERCASE | Sentence case, or the short form (`CCCC_Format::castell()`) |
 | `web` has no scheme (`www.example.cat`) | `CCCC_Format::url()` prepends `https://` |
-| Result text is free (`Descarregat`, `Carregat`, `Intent desmuntat`, …) | Becomes the CSS class `cb-result-<slug>`; displayed as received |
+| Result text is free (`Descarregat`, `Carregat`, `Intent desmuntat`, …) | Becomes the CSS class `cccc-result-<slug>`; displayed as received |
 | An empty root (`<agenda></agenda>`) is falsy in PHP | `CCCC_Client::parse()` compares against `false`, never relies on truthiness |
 | The API may be down, slow or return invalid XML | 8 s timeout, stale-copy fallback, then a generic message |
 

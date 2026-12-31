@@ -47,7 +47,7 @@ docs/  tests/  bin/       docs, tests, build script        README*.md  CHANGELOG
 - The only outbound request the plugin may make is to the configured castellscat.cat colla endpoints.
 
 ### Code
-- Names: classes `CCCC_*` in `class-cccc-*.php`; global functions, options and transients `cccc_api_*`; configuration constants `CCCC_API_*`. CSS classes use the `cb-` prefix and are **public API**; do not rename them.
+- Names: classes `CCCC_*` in `class-cccc-*.php`; global functions, options and transients `cccc_api_*`; configuration constants `CCCC_API_*`. CSS classes use the `cccc-` prefix and are **public API**; do not rename them. The year picker query parameter stays `cb_year`.
 - Put code where it belongs: shared → `includes/`, front-end → `public/`, dashboard-only → `admin/` (loaded only when `is_admin()`). Shortcodes are always loaded, because `is_admin()` is also true during `admin-ajax.php` and page-builder previews.
 - `defined( 'ABSPATH' ) || exit;` only in files that run code outside class or function definitions (the main file and views).
 - Use WordPress APIs (`wp_remote_get`, transients, Settings API, `wp_date`) and follow the surrounding style: tabs, spaces inside parentheses, short array syntax, Yoda conditions.

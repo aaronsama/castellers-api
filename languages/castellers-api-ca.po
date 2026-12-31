@@ -6,10 +6,11 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Castellers API 1.5.0\n"
-"POT-Creation-Date: 2026-12-30 14:23+0000\n"
-"PO-Revision-Date: 2026-12-30 14:23+0000\n"
-"Last-Translator: Claude (AI-assisted translation); native-speaker review welcome\n"
+"Project-Id-Version: Castellers API 2.0.0\n"
+"POT-Creation-Date: 2026-12-31 15:39+0100\n"
+"PO-Revision-Date: 2026-12-31 15:39+0100\n"
+"Last-Translator: Claude (AI-assisted translation); native-speaker review "
+"welcome\n"
 "Language-Team: Catalan\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
@@ -83,11 +84,11 @@ msgstr "Clau del token de l'API"
 
 #: admin/views/settings-page.php:20
 msgid ""
-"The api_token_key value. It is stored in the database; to keep it out of the"
-" database, define CCCC_API_TOKEN_KEY in wp-config.php instead."
+"The api_token_key value. It is stored in the database; to keep it out of the "
+"database, define CCCC_API_TOKEN_KEY in wp-config.php instead."
 msgstr ""
-"El valor d'api_token_key. Es desa a la base de dades; per evitar-ho, definiu"
-" CCCC_API_TOKEN_KEY a wp-config.php."
+"El valor d'api_token_key. Es desa a la base de dades; per evitar-ho, definiu "
+"CCCC_API_TOKEN_KEY a wp-config.php."
 
 #: admin/views/settings-page.php:21
 msgid "Colla ID"
@@ -140,11 +141,14 @@ msgstr "Buida la memòria cau"
 
 #: admin/views/settings-page.php:41
 msgid ""
-"Responses are cached for 15 minutes; the last good copy is kept for 7 days "
-"as a fallback if the API is unreachable."
+"Responses are cached for 15 minutes; results ending more than one year ago "
+"are cached for 30 days. The last good copy is kept for 7 days (30 days for "
+"those older results) as a fallback if the API is unreachable."
 msgstr ""
-"Les respostes es desen a la memòria cau durant 15 minuts; l'última còpia "
-"correcta es conserva 7 dies com a alternativa si l'API no és accessible."
+"Les respostes es desen a la memòria cau durant 15 minuts; els resultats que "
+"van acabar fa més d'un any es desen durant 30 dies. L'última còpia correcta "
+"es conserva 7 dies (30 dies per a aquests resultats antics) com a alternativa "
+"si l'API no és accessible."
 
 #: admin/views/settings-page.php:44
 msgid "Shortcodes"
@@ -176,8 +180,8 @@ msgstr "Els resultats en un interval de dates personalitzat."
 
 #: admin/views/settings-page.php:54
 msgid ""
-"All attributes, the HTML structure and the CSS classes are documented in the"
-" README file of the plugin."
+"All attributes, the HTML structure and the CSS classes are documented in the "
+"README file of the plugin."
 msgstr ""
 "Tots els atributs, l'estructura HTML i les classes CSS estan documentats al "
 "fitxer README del connector."
@@ -215,28 +219,28 @@ msgstr "Castellers API: %s."
 msgid "Data is not available right now."
 msgstr "Dades no disponibles en aquest moment."
 
-#: public/class-cccc-shortcodes.php:32
+#: public/class-cccc-shortcodes.php:33
 msgid "Year"
 msgstr "Any"
 
-#: public/class-cccc-shortcodes.php:37
+#: public/class-cccc-shortcodes.php:38
 msgid "Show"
 msgstr "Mostra"
 
-#: public/class-cccc-shortcodes.php:61
+#: public/class-cccc-shortcodes.php:62
 msgid "No upcoming events."
 msgstr "No hi ha diades programades."
 
-#: public/class-cccc-shortcodes.php:90
+#: public/class-cccc-shortcodes.php:91
 msgid "With:"
 msgstr "Amb:"
 
-#: public/class-cccc-shortcodes.php:144
+#: public/class-cccc-shortcodes.php:145
 msgid "No results for this period."
 msgstr "Cap resultat en aquest període."
 
 #. translators: %d: attempt number
-#: public/class-cccc-shortcodes.php:177
+#: public/class-cccc-shortcodes.php:179
 #, php-format
 msgid "attempt %d"
 msgstr "intent %d"

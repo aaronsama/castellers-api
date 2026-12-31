@@ -38,7 +38,7 @@ defined( 'ABSPATH' ) || exit;
 		<?php wp_nonce_field( 'cccc_api_clear_cache' ); ?>
 		<?php submit_button( __( 'Clear cache', 'castellers-api' ), 'secondary', 'submit', false ); ?>
 	</form>
-	<p class="description"><?php esc_html_e( 'Responses are cached for 15 minutes; the last good copy is kept for 7 days as a fallback if the API is unreachable.', 'castellers-api' ); ?></p>
+	<p class="description"><?php esc_html_e( 'Responses are cached for 15 minutes; results ending more than one year ago are cached for 30 days. The last good copy is kept for 7 days (30 days for those older results) as a fallback if the API is unreachable.', 'castellers-api' ); ?></p>
 
 	<hr />
 	<h2><?php esc_html_e( 'Shortcodes', 'castellers-api' ); ?></h2>
