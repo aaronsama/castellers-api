@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trimmed example of GET /api/colla/{id}/agenda (contact fields removed). -->
+<agenda>
+    <diada>
+        <titol><![CDATA[Diada dels Castellers de Caldes de Montbui]]></titol>
+        <data>2026-11-08</data>
+        <comentaris><![CDATA[]]></comentaris>
+        <hora>11:30</hora>
+        <lloc><![CDATA[Plaça de l&#039;Església]]></lloc>
+        <poblacio><![CDATA[Caldes de Montbui]]></poblacio>
+        <colles>
+            <colla>
+                <nom><![CDATA[Castellers de Badalona]]></nom>
+                <poblacio><![CDATA[Badalona]]></poblacio>
+                <web><![CDATA[www.castellersdebadalona.cat]]></web>
+            </colla>
+            <colla>
+                <nom><![CDATA[Castellers de Caldes de Montbui]]></nom>
+                <poblacio><![CDATA[Caldes de Montbui]]></poblacio>
+                <web><![CDATA[www.castellersdecaldes.cat]]></web>
+            </colla>
+        </colles>
+    </diada>
+</agenda>

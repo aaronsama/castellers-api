@@ -1,0 +1,253 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Castellers API package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Castellers API 1.5.0\n"
+"POT-Creation-Date: 2026-12-30 14:23+0000\n"
+"PO-Revision-Date: 2026-12-30 14:23+0000\n"
+"Last-Translator: Claude (AI-assisted translation); native-speaker review welcome\n"
+"Language-Team: Catalan\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: castellers-api\n"
+
+#: admin/class-cccc-admin.php:21
+msgid "Settings"
+msgstr "Paràmetres"
+
+#. translators: 1: PHP constant name, 2: "field" or "checkbox"
+#: admin/class-cccc-admin.php:68
+#, php-format
+msgid ""
+"Defined in wp-config.php (%1$s); this value takes priority over the %2$s."
+msgstr "Definit a wp-config.php (%1$s); aquest valor té prioritat sobre %2$s."
+
+#: admin/class-cccc-admin.php:85
+msgid "(saved — leave blank to keep)"
+msgstr "(desada — deixeu-la en blanc per mantenir-la)"
+
+#: admin/class-cccc-admin.php:99
+msgid "field"
+msgstr "el camp"
+
+#: admin/class-cccc-admin.php:116
+msgid "Enabled"
+msgstr "Activat"
+
+#: admin/class-cccc-admin.php:119
+msgid "checkbox"
+msgstr "la casella"
+
+#: admin/class-cccc-admin.php:132
+msgid "Cache cleared."
+msgstr "S'ha buidat la memòria cau."
+
+#. translators: %d: number of upcoming events returned by the API
+#: admin/class-cccc-admin.php:137
+#, php-format
+msgid "Connection OK — %d upcoming event returned."
+msgid_plural "Connection OK — %d upcoming events returned."
+msgstr[0] "Connexió correcta — s'ha rebut %d diada propera."
+msgstr[1] "Connexió correcta — s'han rebut %d diades properes."
+
+#: admin/class-cccc-admin.php:141
+msgid ""
+"Connection failed. Check the token, the colla ID and that the server can "
+"reach castellscat.cat."
+msgstr ""
+"La connexió ha fallat. Comproveu el token, l'ID de la colla i que el "
+"servidor pugui accedir a castellscat.cat."
+
+#: admin/class-cccc-admin.php:154 admin/class-cccc-admin.php:163
+msgid "You are not allowed to do this."
+msgstr "No teniu permís per fer això."
+
+#: admin/views/settings-page.php:19
+msgid "API token ID"
+msgstr "ID del token de l'API"
+
+#: admin/views/settings-page.php:19
+msgid "The api_token_id value provided by castellscat.cat."
+msgstr "El valor d'api_token_id que proporciona castellscat.cat."
+
+#: admin/views/settings-page.php:20
+msgid "API token key"
+msgstr "Clau del token de l'API"
+
+#: admin/views/settings-page.php:20
+msgid ""
+"The api_token_key value. It is stored in the database; to keep it out of the"
+" database, define CCCC_API_TOKEN_KEY in wp-config.php instead."
+msgstr ""
+"El valor d'api_token_key. Es desa a la base de dades; per evitar-ho, definiu"
+" CCCC_API_TOKEN_KEY a wp-config.php."
+
+#: admin/views/settings-page.php:21
+msgid "Colla ID"
+msgstr "ID de la colla"
+
+#: admin/views/settings-page.php:21
+msgid "Numeric colla ID used in the API URL (default 46)."
+msgstr ""
+"ID numèric de la colla que s'utilitza a l'URL de l'API (per defecte, 46)."
+
+#: admin/views/settings-page.php:22
+msgid "Own colla name"
+msgstr "Nom de la colla pròpia"
+
+#: admin/views/settings-page.php:22
+msgid ""
+"Hidden from the \"With:\" list of participating colles on the agenda "
+"(default: Castellers de Badalona)."
+msgstr ""
+"S'amaga de la llista «Amb:» de colles participants a l'agenda (per defecte: "
+"Castellers de Badalona)."
+
+#: admin/views/settings-page.php:23
+msgid "Short castell names"
+msgstr "Noms curts dels castells"
+
+#: admin/views/settings-page.php:23
+msgid ""
+"Abbreviate castells in the results: \"Pilar de quatre\" becomes pd4 and "
+"\"Tres de set\" becomes 3d7. Any extra text is kept (\"Pilar de quatre per "
+"sota\" becomes pd4 per sota). Other castells, such as torres and vanos, are "
+"shown in full."
+msgstr ""
+"Abreuja els castells als resultats: «Pilar de quatre» passa a ser pd4 i "
+"«Tres de set» passa a ser 3d7. El text addicional es conserva («Pilar de "
+"quatre per sota» passa a ser pd4 per sota). Els altres castells, com ara "
+"torres i vanos, es mostren complets."
+
+#: admin/views/settings-page.php:30
+msgid "Tools"
+msgstr "Eines"
+
+#: admin/views/settings-page.php:34
+msgid "Test connection"
+msgstr "Prova la connexió"
+
+#: admin/views/settings-page.php:39
+msgid "Clear cache"
+msgstr "Buida la memòria cau"
+
+#: admin/views/settings-page.php:41
+msgid ""
+"Responses are cached for 15 minutes; the last good copy is kept for 7 days "
+"as a fallback if the API is unreachable."
+msgstr ""
+"Les respostes es desen a la memòria cau durant 15 minuts; l'última còpia "
+"correcta es conserva 7 dies com a alternativa si l'API no és accessible."
+
+#: admin/views/settings-page.php:44
+msgid "Shortcodes"
+msgstr "Codis curts (shortcodes)"
+
+#: admin/views/settings-page.php:46
+msgid "Shortcode"
+msgstr "Codi curt"
+
+#: admin/views/settings-page.php:46
+msgid "What it shows"
+msgstr "Què mostra"
+
+#: admin/views/settings-page.php:48
+msgid "The next 5 upcoming events."
+msgstr "Les 5 properes diades."
+
+#: admin/views/settings-page.php:49
+msgid "The results of one calendar year."
+msgstr "Els resultats d'un any natural."
+
+#: admin/views/settings-page.php:50
+msgid "The results with a year dropdown (from 1997 to the current year)."
+msgstr "Els resultats amb un desplegable d'anys (de 1997 a l'any actual)."
+
+#: admin/views/settings-page.php:51
+msgid "The results in a custom date range."
+msgstr "Els resultats en un interval de dates personalitzat."
+
+#: admin/views/settings-page.php:54
+msgid ""
+"All attributes, the HTML structure and the CSS classes are documented in the"
+" README file of the plugin."
+msgstr ""
+"Tots els atributs, l'estructura HTML i les classes CSS estan documentats al "
+"fitxer README del connector."
+
+#: admin/views/settings-page.php:57
+msgid "About"
+msgstr "Quant a"
+
+#. translators: %s: plugin version number
+#: admin/views/settings-page.php:62
+#, php-format
+msgid "Castellers API version %s. Released under the MIT licence."
+msgstr "Castellers API versió %s. Publicat amb la llicència MIT."
+
+#: admin/views/settings-page.php:67
+msgid ""
+"This plugin was developed with the assistance of Claude, an AI assistant "
+"made by Anthropic. Review and test it before using it in production."
+msgstr ""
+"Aquest connector s'ha desenvolupat amb l'ajuda de Claude, un assistent "
+"d'intel·ligència artificial creat per Anthropic. Reviseu-lo i proveu-lo "
+"abans d'utilitzar-lo en producció."
+
+#: public/class-cccc-shortcodes.php:15
+msgid "configure the API credentials"
+msgstr "configureu les credencials de l'API"
+
+#. translators: %s: link to the plugin settings page
+#: public/class-cccc-shortcodes.php:17
+#, php-format
+msgid "Castellers API: %s."
+msgstr "Castellers API: %s."
+
+#: public/class-cccc-shortcodes.php:19
+msgid "Data is not available right now."
+msgstr "Dades no disponibles en aquest moment."
+
+#: public/class-cccc-shortcodes.php:32
+msgid "Year"
+msgstr "Any"
+
+#: public/class-cccc-shortcodes.php:37
+msgid "Show"
+msgstr "Mostra"
+
+#: public/class-cccc-shortcodes.php:61
+msgid "No upcoming events."
+msgstr "No hi ha diades programades."
+
+#: public/class-cccc-shortcodes.php:90
+msgid "With:"
+msgstr "Amb:"
+
+#: public/class-cccc-shortcodes.php:144
+msgid "No results for this period."
+msgstr "Cap resultat en aquest període."
+
+#. translators: %d: attempt number
+#: public/class-cccc-shortcodes.php:177
+#, php-format
+msgid "attempt %d"
+msgstr "intent %d"
+
+#. Description of the plugin
+#: castellers-api.php:0
+msgid ""
+"Shows the upcoming events and the past results of a colla castellera from "
+"the castellscat.cat API, using shortcodes. Configure it under Settings → "
+"Castellers API."
+msgstr ""
+"Mostra les properes diades i els resultats d'una colla castellera a partir "
+"de l'API de castellscat.cat, mitjançant codis curts (shortcodes). Es "
+"configura a Paràmetres → Castellers API."

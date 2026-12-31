@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trimmed example of GET /api/colla/{id}/actuacions?date_start=…&date_end=… -->
+<ranking>
+    <diada>
+        <titulo><![CDATA[Concurs de Castells de Torredembarra]]></titulo>
+        <fecha>2026-09-27</fecha>
+        <detalle><![CDATA[Diada emesa per La Xarxa.]]></detalle>
+        <hora>10:00</hora>
+        <lugar><![CDATA[Plaça del Castell]]></lugar>
+        <poblacion><![CDATA[Torredembarra]]></poblacion>
+        <resultados>
+            <colla><![CDATA[Castellers de Badalona]]></colla>
+            <colla_codigo>46</colla_codigo>
+            <actuaciones>
+                <actuacion>
+                    <id>338350</id>
+                    <ronda>1</ronda>
+                    <intento>1</intento>
+                    <castillo><![CDATA[CINC DE SET]]></castillo>
+                    <castillo_codigo>5</castillo_codigo>
+                    <resultado><![CDATA[Descarregat]]></resultado>
+                </actuacion>
+                <actuacion>
+                    <id>338352</id>
+                    <ronda>3</ronda>
+                    <intento>1</intento>
+                    <castillo><![CDATA[TRES DE SET AMB PILAR / AGULLA]]></castillo>
+                    <castillo_codigo>73</castillo_codigo>
+                    <resultado><![CDATA[Descarregat]]></resultado>
+                </actuacion>
+            </actuaciones>
+        </resultados>
+    </diada>
+</ranking>

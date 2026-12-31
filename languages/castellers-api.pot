@@ -1,0 +1,227 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Castellers API package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Castellers API 1.5.0\n"
+"POT-Creation-Date: 2026-12-30 14:23+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: castellers-api\n"
+
+#: admin/class-cccc-admin.php:21
+msgid "Settings"
+msgstr ""
+
+#. translators: 1: PHP constant name, 2: "field" or "checkbox"
+#: admin/class-cccc-admin.php:68
+#, php-format
+msgid ""
+"Defined in wp-config.php (%1$s); this value takes priority over the %2$s."
+msgstr ""
+
+#: admin/class-cccc-admin.php:85
+msgid "(saved — leave blank to keep)"
+msgstr ""
+
+#: admin/class-cccc-admin.php:99
+msgid "field"
+msgstr ""
+
+#: admin/class-cccc-admin.php:116
+msgid "Enabled"
+msgstr ""
+
+#: admin/class-cccc-admin.php:119
+msgid "checkbox"
+msgstr ""
+
+#: admin/class-cccc-admin.php:132
+msgid "Cache cleared."
+msgstr ""
+
+#. translators: %d: number of upcoming events returned by the API
+#: admin/class-cccc-admin.php:137
+#, php-format
+msgid "Connection OK — %d upcoming event returned."
+msgid_plural "Connection OK — %d upcoming events returned."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-cccc-admin.php:141
+msgid ""
+"Connection failed. Check the token, the colla ID and that the server can "
+"reach castellscat.cat."
+msgstr ""
+
+#: admin/class-cccc-admin.php:154 admin/class-cccc-admin.php:163
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: admin/views/settings-page.php:19
+msgid "API token ID"
+msgstr ""
+
+#: admin/views/settings-page.php:19
+msgid "The api_token_id value provided by castellscat.cat."
+msgstr ""
+
+#: admin/views/settings-page.php:20
+msgid "API token key"
+msgstr ""
+
+#: admin/views/settings-page.php:20
+msgid ""
+"The api_token_key value. It is stored in the database; to keep it out of the"
+" database, define CCCC_API_TOKEN_KEY in wp-config.php instead."
+msgstr ""
+
+#: admin/views/settings-page.php:21
+msgid "Colla ID"
+msgstr ""
+
+#: admin/views/settings-page.php:21
+msgid "Numeric colla ID used in the API URL (default 46)."
+msgstr ""
+
+#: admin/views/settings-page.php:22
+msgid "Own colla name"
+msgstr ""
+
+#: admin/views/settings-page.php:22
+msgid ""
+"Hidden from the \"With:\" list of participating colles on the agenda "
+"(default: Castellers de Badalona)."
+msgstr ""
+
+#: admin/views/settings-page.php:23
+msgid "Short castell names"
+msgstr ""
+
+#: admin/views/settings-page.php:23
+msgid ""
+"Abbreviate castells in the results: \"Pilar de quatre\" becomes pd4 and "
+"\"Tres de set\" becomes 3d7. Any extra text is kept (\"Pilar de quatre per "
+"sota\" becomes pd4 per sota). Other castells, such as torres and vanos, are "
+"shown in full."
+msgstr ""
+
+#: admin/views/settings-page.php:30
+msgid "Tools"
+msgstr ""
+
+#: admin/views/settings-page.php:34
+msgid "Test connection"
+msgstr ""
+
+#: admin/views/settings-page.php:39
+msgid "Clear cache"
+msgstr ""
+
+#: admin/views/settings-page.php:41
+msgid ""
+"Responses are cached for 15 minutes; the last good copy is kept for 7 days "
+"as a fallback if the API is unreachable."
+msgstr ""
+
+#: admin/views/settings-page.php:44
+msgid "Shortcodes"
+msgstr ""
+
+#: admin/views/settings-page.php:46
+msgid "Shortcode"
+msgstr ""
+
+#: admin/views/settings-page.php:46
+msgid "What it shows"
+msgstr ""
+
+#: admin/views/settings-page.php:48
+msgid "The next 5 upcoming events."
+msgstr ""
+
+#: admin/views/settings-page.php:49
+msgid "The results of one calendar year."
+msgstr ""
+
+#: admin/views/settings-page.php:50
+msgid "The results with a year dropdown (from 1997 to the current year)."
+msgstr ""
+
+#: admin/views/settings-page.php:51
+msgid "The results in a custom date range."
+msgstr ""
+
+#: admin/views/settings-page.php:54
+msgid ""
+"All attributes, the HTML structure and the CSS classes are documented in the"
+" README file of the plugin."
+msgstr ""
+
+#: admin/views/settings-page.php:57
+msgid "About"
+msgstr ""
+
+#. translators: %s: plugin version number
+#: admin/views/settings-page.php:62
+#, php-format
+msgid "Castellers API version %s. Released under the MIT licence."
+msgstr ""
+
+#: admin/views/settings-page.php:67
+msgid ""
+"This plugin was developed with the assistance of Claude, an AI assistant "
+"made by Anthropic. Review and test it before using it in production."
+msgstr ""
+
+#: public/class-cccc-shortcodes.php:15
+msgid "configure the API credentials"
+msgstr ""
+
+#. translators: %s: link to the plugin settings page
+#: public/class-cccc-shortcodes.php:17
+#, php-format
+msgid "Castellers API: %s."
+msgstr ""
+
+#: public/class-cccc-shortcodes.php:19
+msgid "Data is not available right now."
+msgstr ""
+
+#: public/class-cccc-shortcodes.php:32
+msgid "Year"
+msgstr ""
+
+#: public/class-cccc-shortcodes.php:37
+msgid "Show"
+msgstr ""
+
+#: public/class-cccc-shortcodes.php:61
+msgid "No upcoming events."
+msgstr ""
+
+#: public/class-cccc-shortcodes.php:90
+msgid "With:"
+msgstr ""
+
+#: public/class-cccc-shortcodes.php:144
+msgid "No results for this period."
+msgstr ""
+
+#. translators: %d: attempt number
+#: public/class-cccc-shortcodes.php:177
+#, php-format
+msgid "attempt %d"
+msgstr ""
+
+#. Description of the plugin
+#: castellers-api.php:0
+msgid ""
+"Shows the upcoming events and the past results of a colla castellera from "
+"the castellscat.cat API, using shortcodes. Configure it under Settings → "
+"Castellers API."
+msgstr ""
