@@ -278,6 +278,8 @@ Commit both the `.po` and the compiled `.mo`. The Catalan translation was prepar
 
 ## Development
 
+For AI coding agents, see [@AGENTS.md](AGENTS.md) for instructions, rules and workflows. Tool-specific files (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.aider.conf.yml`) point only to AGENTS.md.
+
 ### Structure
 
 ```
@@ -307,10 +309,16 @@ Conventions: classes are prefixed `CCCC_` and live in `class-*.php` files; globa
 
 ### Checks
 
+Run from the repository root. Needs PHP 7.4+ (8.x also works); `gettext` (`msgfmt`) and `zip` for the last two.
+
 ```bash
-for f in $(find . -name '*.php'); do php -l "$f"; done   # syntax check
-php tests/test-format.php                                # helper checks (no WordPress needed)
-msgfmt --check --check-format --statistics -o /dev/null languages/castellers-api-ca.po
+for f in $(find . -name '*.php'); do php -l "$f" | grep -v '^No syntax'; done   # syntax check (prints nothing when clean)
+php tests/test-format.php                                                      # helper checks: castell names, entities, dates (no WordPress needed)
+php tests/smoke-test.php                                                       # whole plugin on WordPress stubs + docs/samples XML, English and Catalan
+msgfmt --check --check-format --statistics -o /dev/null languages/castellers-api-ca.po   # translation sanity
+```
+
+There is no automated test suite for the WordPress integration. Before a release, test manually on a staging site: save the settings, press **Test connection**, render both shortcodes (with `picker="yes"` and with short names on and off), and switch the site and user languages between English and Catalan.
 ```
 
 There is no automated test suite for the WordPress integration yet. Before a release, test manually on a staging site: save the settings, press **Test connection**, render both shortcodes (with `picker="yes"` and with short names on and off), and switch the site and user languages between English and Catalan.
